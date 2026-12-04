@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>DocuFlow — Smart Document Studio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div><div class="ambient-grid"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DocuFlow home"><span class="brand-mark">D</span><span>docu<span class="brand-accent">flow</span></span></a>
+    <nav class="topnav"><a class="nav-link active" href="#workspace">Workspace</a><a class="nav-link" href="#features">Features</a><a class="nav-link" href="#how">How it works</a></nav>
+    <div class="top-actions"><span class="secure-pill"><i></i> Files stay on your device</span><button class="avatar" title="DocuFlow">DF</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-chip"><span class="spark">✦</span> YOUR DOCUMENT WORKSPACE, REIMAGINED</div>
+      <h1>Every document.<br><span class="gradient-text">One smarter workflow.</span></h1>
+      <p class="hero-copy">Convert, preview and download your documents in a clean, simple workspace. No complicated setup. Just upload and get to work.</p>
+      <div class="hero-stats"><div><b>03</b><span>conversion tools</span></div><div class="stat-divider"></div><div><b>100%</b><span>browser processing*</span></div><div class="stat-divider"></div><div><b>01</b><span>simple workspace</span></div></div>
+    </section>
+
+    <section class="workspace" id="workspace">
+      <div class="workspace-heading"><div><div class="section-kicker">DOCUMENT STUDIO</div><h2>What would you like to convert?</h2><p>Choose a tool to get started. Your original file is never changed.</p></div><div class="step-indicator"><span class="step-dot active"></span><span class="step-dot"></span><span class="step-dot"></span><small>UPLOAD&nbsp; · &nbsp;PREVIEW&nbsp; · &nbsp;EXPORT</small></div></div>
+      <div class="tool-tabs" role="tablist">
+        <button class="tool-tab active" data-mode="pdf-excel" role="tab"><span class="tab-icon pdf">PDF</span><span><b>PDF to Excel</b><small>Extract tables & data</small></span><span class="tab-arrow">↗</span></button>
+        <button class="tool-tab" data-mode="docx-excel" role="tab"><span class="tab-icon word">W</span><span><b>Word to Excel</b><small>DOCX tables & content</small></span><span class="tab-arrow">↗</span></button>
+        <button class="tool-tab" data-mode="excel-pdf" role="tab"><span class="tab-icon excel">X</span><span><b>Excel to PDF</b><small>Sheets to printable PDF</small></span><span class="tab-arrow">↗</span></button>
+      </div>
+
+      <div class="work-grid">
+        <section class="main-card">
+          <div class="card-title-row"><div><div class="section-kicker" id="mode-kicker">PDF CONVERTER</div><h3 id="mode-title">Convert PDF to Excel</h3><p id="mode-description">Upload a PDF and turn its tables into an editable Excel workbook.</p></div><span class="format-badge" id="format-badge">PDF&nbsp; → &nbsp;XLSX</span></div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a document">
+            <div class="upload-illustration"><div class="upload-orbit orbit-a"></div><div class="upload-orbit orbit-b"></div><div class="upload-cloud">↑</div><span class="float-file float-pdf">PDF</span><span class="float-file float-xls">XLS</span></div>
+            <h4>Drop your file here</h4><p>or <label for="file-input" class="browse-link">browse files</label> from your device</p>
+            <div class="file-rules" id="file-rules">PDF files · Multiple files supported · Up to 30 MB each</div>
+            <input id="file-input" type="file" hidden accept=".pdf,application/pdf">
+          </div>
+          <div class="file-queue" id="file-queue"></div>
+          <div class="options-row"><label class="option-check" id="ocr-option"><input type="checkbox" id="ocr-enabled" checked><span class="fake-check"></span><span><b>OCR for scanned PDFs</b><small>Recognise text in scanned pages (English)</small></span></label><button class="btn-primary" id="convert-btn" disabled>Convert document <span>→</span></button></div>
+          <div class="progress-panel" id="progress-panel"><div class="progress-copy"><span id="progress-label">Preparing your document…</span><b id="progress-percent">0%</b></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+          <div class="error-message" id="error-message"></div>
+        </section>
+
+        <aside class="side-card">
+          <div class="side-card-top"><div class="side-icon">✧</div><div><b>Made for everyday documents</b><small>Simple tools. Useful results.</small></div></div>
+          <div class="side-feature"><span class="feature-icon">◫</span><div><b>Preview before export</b><p>Check your uploaded file and converted result before downloading.</p></div></div>
+          <div class="side-feature"><span class="feature-icon">⌁</span><div><b>Keep your layout in view</b><p>We preserve readable tables and content wherever the file format allows.</p></div></div>
+          <div class="side-feature"><span class="feature-icon">♧</span><div><b>Private by design</b><p>Document processing happens locally in your browser. External libraries load from the internet.</p></div></div>
+          <div class="side-tip"><span>TIP</span> For best results, use clear PDFs and well-structured Word or Excel files.</div>
+        </aside>
+      </div>
+
+      <section class="result-card" id="result-card">
+        <div class="result-heading"><div><div class="section-kicker">READY TO REVIEW</div><h3>Your converted document</h3><p id="result-summary">Preview the output before downloading.</p></div><div class="result-actions"><button class="btn-secondary" id="preview-output-btn">◉ Preview output</button><button class="btn-primary download-btn" id="download-btn">↓ Download file</button></div></div>
+        <div class="result-file"><div class="result-file-icon" id="result-file-icon">XLSX</div><div class="result-file-meta"><b id="result-file-name">converted.xlsx</b><small id="result-file-detail">Excel workbook · Ready to download</small></div><span class="ready-tag">✓ Ready</span></div>
+      </section>
+    </section>
+
+    <section class="feature-section" id="features"><div class="section-kicker">WHY DOCUFLOW</div><h2>Less document busywork.<br><span class="gradient-text">More time for what matters.</span></h2><div class="feature-grid"><article class="feature-card"><div class="feature-number">01</div><div class="feature-symbol">◉</div><h3>Preview with confidence</h3><p>Inspect the source file and the converted output before you save it.</p></article><article class="feature-card"><div class="feature-number">02</div><div class="feature-symbol">▤</div><h3>Useful file formats</h3><p>Work across PDF, DOCX and XLSX without switching between tools.</p></article><article class="feature-card"><div class="feature-number">03</div><div class="feature-symbol">⌘</div><h3>Simple by design</h3><p>A focused interface that keeps upload, conversion and download together.</p></article></div></section>
+    <section class="how-section" id="how"><div><div class="section-kicker">A SIMPLE FLOW</div><h2>Three steps.<br>That's all it takes.</h2></div><div class="how-steps"><div><span>01</span><b>Upload</b><p>Select a document from your computer.</p></div><div><span>02</span><b>Preview</b><p>Review the source and converted result.</p></div><div><span>03</span><b>Download</b><p>Save your new file and continue working.</p></div></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">D</span><span>docu<span class="brand-accent">flow</span></span></a><span>© 2026 DocuFlow Studio · Made for a smoother document day</span><span class="footer-note">*Local processing; CDN libraries require internet.</span></footer>
+
+  <div class="modal-backdrop" id="preview-modal" aria-hidden="true"><div class="modal modal-large"><div class="modal-header"><div><div class="section-kicker">DOCUMENT PREVIEW</div><h3 id="preview-title">Preview</h3></div><button class="modal-close" data-close="preview-modal">×</button></div><div class="preview-content" id="preview-content"></div></div></div>
+  <div class="modal-backdrop thanks-backdrop" id="thanks-modal" aria-hidden="true">
+    <div class="modal thanks-modal">
+      <div class="celebration-stage" aria-hidden="true">
+        <div class="celebration-glow glow-left"></div><div class="celebration-glow glow-right"></div>
+        <div class="celebration-orbit orbit-outer"></div><div class="celebration-orbit orbit-inner"></div>
+        <span class="celebrate-star star-one">✦</span><span class="celebrate-star star-two">✧</span><span class="celebrate-star star-three">✦</span><span class="celebrate-star star-four">✧</span>
+        <span class="confetti confetti-1"></span><span class="confetti confetti-2"></span><span class="confetti confetti-3"></span><span class="confetti confetti-4"></span><span class="confetti confetti-5"></span><span class="confetti confetti-6"></span><span class="confetti confetti-7"></span><span class="confetti confetti-8"></span><span class="confetti confetti-9"></span><span class="confetti confetti-10"></span><span class="confetti confetti-11"></span><span class="confetti confetti-12"></span>
+        <div class="success-burst"><svg viewBox="0 0 64 64" role="img" aria-label="Success"><path class="check-path" d="M17 33.5 27 43 48 21"/></svg></div>
+        <div class="celebration-caption">FILE EXPORTED SUCCESSFULLY</div>
+      </div>
+      <div class="thanks-content">
+        <div class="section-kicker">A LITTLE DOCUMENT MAGIC</div>
+        <h2>Thank <span>you!</span></h2>
+        <p>Your document is ready and the download has started. You're all set for your next task.</p>
+        <div class="thanks-actions"><button class="btn-primary" id="another-btn">Convert another file <span>→</span></button><button class="btn-secondary" data-close="thanks-modal">Stay here</button></div>
+        <div class="thanks-foot"><span class="thanks-foot-star">✦</span> Your next document is just one upload away <span class="thanks-foot-star">✦</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="js/app.js"></script>
+</body></html>
